@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="EquiLearn - AI-powered inclusive education platform that adapts to every learner's accessibility needs" />
+    
+    <!-- Accessibility Meta Tags -->
+    <meta name="accessibility-features" content="voice-commands, sign-language-avatar, screen-reader-support, keyboard-navigation" />
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="EquiLearn - Inclusive Learning Platform" />
+    <meta property="og:description" content="Empowering visually and hearing-impaired learners through AI-driven accessibility features" />
+    <meta property="og:type" content="website" />
+    
+    <!-- Preload critical fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <title>EquiLearn - Inclusive Learning Platform</title>
+    
+    <style>
+      /* Critical CSS for initial load */
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+          'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
+      
+      /* Loading animation */
+      .initial-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #1e293b 0%, #1e40af 50%, #1e293b 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      }
+      
+      .loader-content {
+        text-align: center;
+        color: white;
+      }
+      
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top: 4px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      /* Screen reader only class */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      
+      /* Focus visible for better accessibility */
+      .focus\:not-sr-only:focus {
+        position: static;
+        width: auto;
+        height: auto;
+        padding: 0.5rem 1rem;
+        margin: 0;
+        overflow: visible;
+        clip: auto;
+        white-space: normal;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div style="padding: 20px; text-align: center; background: #1e293b; color: white; font-family: Arial, sans-serif;">
+        <h1>EquiLearn - Accessible Learning Platform</h1>
+        <p>You need to enable JavaScript to run this app.</p>
+        <p>EquiLearn is designed to be accessible for all learners, including those with visual and hearing impairments.</p>
+        <p>Please enable JavaScript in your browser settings to access the full experience.</p>
+      </div>
+    </noscript>
+    
+    <!-- Initial loading screen -->
+    <div id="initial-loader" class="initial-loader">
+      <div class="loader-content">
+        <div class="spinner"></div>
+        <h2 style="margin: 0 0 10px 0; font-size: 24px; font-weight: bold;">EquiLearn</h2>
+        <p style="margin: 0; opacity: 0.8;">Loading your accessible learning experience...</p>
+      </div>
+    </div>
+    
+    <!-- React app root -->
+    <div id="root"></div>
+    
+    <!-- Accessibility announcements for screen readers -->
+    <div id="accessibility-announcements" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    
+    <script>
+      // Remove initial loader when React app loads
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const loader = document.getElementById('initial-loader');
+          if (loader) {
+            loader.style.opacity = '0';
+            loader.style.transition = 'opacity 0.5s ease-out';
+            setTimeout(function() {
+              loader.remove();
+            }, 500);
+          }
+        }, 1000);
+      });
+      
+      // Accessibility keyboard shortcuts
+      document.addEventListener('keydown', function(event) {
+        // Alt + 1: Skip to main content
+        if (event.altKey && event.key === '1') {
+          event.preventDefault();
+          const mainContent = document.getElementById('main-content');
+          if (mainContent) {
+            mainContent.focus();
+            mainContent.scrollIntoView();
+          }
+        }
+        
+        // Alt + 2: Skip to navigation
+        if (event.altKey && event.key === '2') {
+          event.preventDefault();
+          const nav = document.querySelector('nav');
+          if (nav) {
+            nav.focus();
+            nav.scrollIntoView();
+          }
+        }
+      });
+      
+      // Announce page changes for screen readers
+      let lastUrl = location.href;
+      new MutationObserver(() => {
+        const url = location.href;
+        if (url !== lastUrl) {
+          lastUrl = url;
+          const announcements = document.getElementById('accessibility-announcements');
+          if (announcements) {
+            announcements.textContent = 'Page changed. New content loaded.';
+          }
+        }
+      }).observe(document, { subtree: true, childList: true });
+    </script>
+  </body>
+</html>
