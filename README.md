@@ -194,3 +194,4 @@ MIT License - Built with ❤️ for accessible education
 
 **Built for Hackathon 2024** - Empowering inclusive education through technology 🚀"# Equilearn" 
 "# Equilearn" 
+"# Equilearn" 
